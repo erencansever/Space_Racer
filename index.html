@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Space Racer - CS405 Project 2</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: Arial, sans-serif; color: #fff; }
+  canvas { display: block; }
+  #hud { position: fixed; left: 12px; top: 10px; background: rgba(0,0,0,0.5); padding: 8px 12px; border-radius: 6px; font-size: 15px; line-height: 1.6; }
+  #hud .lives { color: #ff5a5a; font-size: 20px; letter-spacing: 2px; }
+  .screen { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.7);
+            padding: 20px 30px; border-radius: 10px; text-align: center; display: none; min-width: 320px; }
+  .screen h1 { margin: 0 0 10px; }
+  .screen table { margin: 10px auto; text-align: left; font-size: 14px; }
+  .screen td { padding: 2px 10px; }
+  #god { top: auto; bottom: 20px; transform: translateX(-50%); padding: 8px 16px; font-size: 14px; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  #err { position: fixed; inset: 20px; background: #400; padding: 12px; white-space: pre-wrap; font-family: monospace; display: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three.webgpu.js",
+    "three/webgpu": "./vendor/three.webgpu.js",
+    "three/tsl": "./vendor/three.tsl.js",
+    "three/addons/": "./vendor/addons/"
+} }
+</script>
+</head>
+<body>
+<div id="loading">Loading... (drawing textures)</div>
+
+<div id="hud">
+  <div>Lives: <span class="lives" id="lives"></span></div>
+  <div>Score: <b id="score">0</b></div>
+  <div>Distance to planet: <b id="dist">0</b> m</div>
+  <div>Speed: <span id="speed">0</span> m/s &nbsp; Time: <span id="time">0</span> s</div>
+  <div style="font-size:12px;opacity:0.7">camera: <span id="view"></span></div>
+</div>
+
+<div class="screen" id="start">
+  <h1>SPACE RACER</h1>
+  <p>Fly to the planet. Shoot asteroids for points. Don't lose all 3 lives.</p>
+  <table>
+    <tr><td>Arrow keys</td><td>steer left / right / up / down</td></tr>
+    <tr><td>W / S</td><td>faster / slower</td></tr>
+    <tr><td>Space</td><td>fire laser</td></tr>
+    <tr><td>C</td><td>switch camera (chase / cockpit)</td></tr>
+    <tr><td>P</td><td>pause</td></tr>
+    <tr><td>G</td><td>God mode (free camera)</td></tr>
+    <tr><td>R</td><td>restart</td></tr>
+  </table>
+  <p><b>Press Enter to start</b> (Enter again skips the intro)</p>
+</div>
+
+<div class="screen" id="paused"><h1>PAUSED</h1><p>P to continue</p></div>
+
+<div class="screen" id="god">GOD MODE &nbsp;|&nbsp; drag mouse: look &nbsp; W A S D: move &nbsp; Q / E: down / up &nbsp; Shift: fast &nbsp; G: back to the game</div>
+
+<div class="screen" id="over"><h1>GAME OVER</h1><p>Score: <b id="overScore">0</b></p><p>R to restart</p></div>
+
+<div class="screen" id="win"><h1>YOU MADE IT!</h1><p>Score: <b id="winScore">0</b></p><p>R to play again</p></div>
+
+<div id="err"></div>
+
+<script>
+  const showErr = e => { const el = document.getElementById('err'); el.style.display = 'block'; el.textContent += (e && (e.stack || e.message || e)) + '\n'; };
+  addEventListener('error', e => showErr(e.error || e.message));
+  addEventListener('unhandledrejection', e => showErr(e.reason));
+  if (location.protocol === 'file:') showErr('Open this page through a local web server, see README.md');
+</script>
+<script type="module">
+  import('./js/main.js').then(() => document.getElementById('loading').remove());
+</script>
+</body>
+</html>
